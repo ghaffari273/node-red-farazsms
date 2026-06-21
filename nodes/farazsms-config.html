@@ -1,0 +1,51 @@
+<script type="text/javascript">
+  RED.nodes.registerType("farazsms-config", {
+    category: "config",
+    defaults: {
+      name: { value: "" },
+      line: { value: "90008361" },
+      rateLimit: { value: 0, validate: RED.validators.number() },
+      retries: { value: 2, validate: RED.validators.number() }
+    },
+    credentials: {
+      apikey: { type: "password" }
+    },
+    label: function () {
+      return this.name || "FarazSMS account";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="farazsms-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="My FarazSMS account">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-apikey"><i class="fa fa-key"></i> Api-Key</label>
+    <input type="password" id="node-config-input-apikey" placeholder="Panel → Services & Web service → Access keys">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-line"><i class="fa fa-phone"></i> Sender line</label>
+    <input type="text" id="node-config-input-line" placeholder="90008361">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-rateLimit"><i class="fa fa-tachometer"></i> Rate limit</label>
+    <input type="number" id="node-config-input-rateLimit" placeholder="0 = unlimited" style="width:120px"> <span style="color:#888">requests / minute</span>
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-retries"><i class="fa fa-repeat"></i> Auto-retry</label>
+    <input type="number" id="node-config-input-retries" placeholder="2" style="width:120px"> <span style="color:#888">retries on 429 / 5xx</span>
+  </div>
+</script>
+
+<script type="text/html" data-help-name="farazsms-config">
+  <p>Stores your FarazSMS · IranPayamak <b>Api-Key</b> and shared defaults used by every FarazSMS node.</p>
+  <ul>
+    <li><b>Api-Key</b> — from the panel: <i>Services &amp; Web service → Access keys</i>. Stored encrypted by Node-RED.</li>
+    <li><b>Sender line</b> — default originator (e.g. <code>90008361</code>); a node or <code>msg</code> can override it.</li>
+    <li><b>Rate limit</b> — max requests per minute, applied across all nodes that share this account (<code>0</code> = unlimited).</li>
+    <li><b>Auto-retry</b> — automatic retries with exponential backoff on HTTP 429 / 5xx / network errors.</li>
+  </ul>
+  <p>Docs: <a href="https://docs.farazsms.com/node-red" target="_blank">docs.farazsms.com/node-red</a></p>
+</script>

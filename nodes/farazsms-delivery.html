@@ -1,0 +1,58 @@
+<script type="text/javascript">
+  RED.nodes.registerType("farazsms-delivery", {
+    category: "FarazSMS",
+    color: "#7CC242",
+    defaults: {
+      name: { value: "" },
+      account: { value: "", type: "farazsms-config", required: true },
+      mode: { value: "status" },
+      sendRequestId: { value: "" },
+      limit: { value: 20, validate: RED.validators.number() }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "farazsms.svg",
+    paletteLabel: "delivery",
+    label: function () {
+      return this.name || "FarazSMS delivery";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="farazsms-delivery">
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-mode"><i class="fa fa-list"></i> Mode</label>
+    <select id="node-input-mode">
+      <option value="status">Single request status</option>
+      <option value="items">Per-recipient items</option>
+      <option value="list">Recent requests</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-sendRequestId"><i class="fa fa-hashtag"></i> Request id</label>
+    <input type="text" id="node-input-sendRequestId" placeholder="msg.sendRequestId for status / items">
+  </div>
+  <div class="form-row">
+    <label for="node-input-limit"><i class="fa fa-sort-numeric-asc"></i> Limit</label>
+    <input type="number" id="node-input-limit" placeholder="20" style="width:120px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="farazsms-delivery">
+  <p>Check delivery status of your sends.</p>
+  <ul>
+    <li><b>Single request status</b> — needs a request id (<code>msg.sendRequestId</code> / <code>msg.payload</code>).</li>
+    <li><b>Per-recipient items</b> — the delivery state for each number of a request.</li>
+    <li><b>Recent requests</b> — paged list of your latest sends.</li>
+  </ul>
+  <p>Tip: the <i>send</i> / <i>pattern</i> nodes return ids in <code>msg.payload</code>; route them here to track delivery.</p>
+  <p>Docs: <a href="https://docs.farazsms.com/node-red" target="_blank">docs.farazsms.com/node-red</a></p>
+</script>

@@ -1,0 +1,71 @@
+<script type="text/javascript">
+  RED.nodes.registerType("farazsms-send", {
+    category: "FarazSMS",
+    color: "#7CC242",
+    defaults: {
+      name: { value: "" },
+      account: { value: "", type: "farazsms-config", required: true },
+      mode: { value: "simple" },
+      text: { value: "" },
+      recipients: { value: "" },
+      line: { value: "" },
+      schedule: { value: "" }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "farazsms.svg",
+    paletteLabel: "send",
+    label: function () {
+      return this.name || "FarazSMS send";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="farazsms-send">
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-mode"><i class="fa fa-list"></i> Mode</label>
+    <select id="node-input-mode">
+      <option value="simple">Simple text (bulk)</option>
+      <option value="variable">Variable / keyword</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-text"><i class="fa fa-comment"></i> Text</label>
+    <input type="text" id="node-input-text" placeholder="leave empty to use msg.text / msg.payload">
+  </div>
+  <div class="form-row">
+    <label for="node-input-recipients"><i class="fa fa-users"></i> Recipients</label>
+    <input type="text" id="node-input-recipients" placeholder="0912...,0913...  (or msg.recipients)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-line"><i class="fa fa-phone"></i> Line</label>
+    <input type="text" id="node-input-line" placeholder="defaults to the account line">
+  </div>
+  <div class="form-row">
+    <label for="node-input-schedule"><i class="fa fa-clock-o"></i> Schedule</label>
+    <input type="text" id="node-input-schedule" placeholder="optional: YYYY-MM-DD HH:mm:ss (or msg.schedule)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="farazsms-send">
+  <p>Send a text SMS to one or many recipients (bulk). Optionally schedule it for later.</p>
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt class="optional">text <span class="property-type">string</span></dt><dd>Message body. Falls back to <code>msg.payload</code> when it is a string.</dd>
+    <dt class="optional">recipients <span class="property-type">string | array</span></dt><dd>One number or many (comma / array). Bulk = just add more numbers.</dd>
+    <dt class="optional">line <span class="property-type">string</span></dt><dd>Override the sender line.</dd>
+    <dt class="optional">schedule <span class="property-type">string</span></dt><dd>Send later, e.g. <code>2026-07-01 09:00:00</code>.</dd>
+    <dt class="optional">mode <span class="property-type">string</span></dt><dd><code>simple</code> or <code>variable</code>.</dd>
+  </dl>
+  <h3>Output</h3>
+  <p><code>msg.payload</code> = the API response. On failure the node raises an error (catch it with a <b>Catch</b> node); details are in <code>msg.error</code>.</p>
+  <p>Docs: <a href="https://docs.farazsms.com/node-red" target="_blank">docs.farazsms.com/node-red</a></p>
+</script>

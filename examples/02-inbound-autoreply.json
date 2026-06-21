@@ -1,0 +1,10 @@
+[
+  {"id":"faraz_cfg2","type":"farazsms-config","name":"FarazSMS account","line":"90008361","rateLimit":0,"retries":2},
+  {"id":"in_node","type":"farazsms-inbound","z":"faraz_in","name":"inbound (poll 30s)","account":"faraz_cfg2","interval":30,"limit":50,"x":150,"y":120,"wires":[["in_func"]]},
+  {"id":"in_func","type":"function","z":"faraz_in","name":"build reply","func":"msg.recipient = msg.payload.sender || msg.payload.from;\nmsg.code = 'YOUR_PATTERN_CODE';\nmsg.attributes = { code: 'Thanks, we received: ' + (msg.payload.message||msg.payload.text||'') };\nreturn msg;","outputs":1,"x":360,"y":120,"wires":[["reply_node"]]},
+  {"id":"reply_node","type":"farazsms-pattern","z":"faraz_in","name":"auto-reply","account":"faraz_cfg2","mode":"pattern","code":"","recipient":"","varName":"code","digits":5,"line":"","x":560,"y":120,"wires":[["reply_debug"]]},
+  {"id":"reply_debug","type":"debug","z":"faraz_in","name":"sent","active":true,"complete":"payload","x":730,"y":120,"wires":[]},
+  {"id":"in_catch","type":"catch","z":"faraz_in","name":"errors","scope":null,"x":360,"y":200,"wires":[["in_err"]]},
+  {"id":"in_err","type":"debug","z":"faraz_in","name":"msg.error","active":true,"complete":"error","x":540,"y":200,"wires":[]},
+  {"id":"faraz_in","type":"tab","label":"FarazSMS — inbound auto-reply"}
+]

@@ -1,0 +1,48 @@
+<script type="text/javascript">
+  RED.nodes.registerType("farazsms-inbound", {
+    category: "FarazSMS",
+    color: "#7CC242",
+    defaults: {
+      name: { value: "" },
+      account: { value: "", type: "farazsms-config", required: true },
+      interval: { value: 0, validate: RED.validators.number() },
+      limit: { value: 50, validate: RED.validators.number() }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "farazsms.svg",
+    paletteLabel: "inbound",
+    label: function () {
+      return this.name || "FarazSMS inbound";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="farazsms-inbound">
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-interval"><i class="fa fa-refresh"></i> Poll every</label>
+    <input type="number" id="node-input-interval" placeholder="0 = manual" style="width:120px"> <span style="color:#888">seconds (0 = on input only)</span>
+  </div>
+  <div class="form-row">
+    <label for="node-input-limit"><i class="fa fa-sort-numeric-asc"></i> Page size</label>
+    <input type="number" id="node-input-limit" placeholder="50" style="width:120px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="farazsms-inbound">
+  <p>Read messages received on your FarazSMS lines.</p>
+  <h3>Two ways to use</h3>
+  <ul>
+    <li><b>Manual</b> (poll = 0): send any message to the input → <code>msg.payload</code> is the inbox page.</li>
+    <li><b>Polling</b> (poll &gt; 0): the node checks the inbox on a timer and emits <b>one message per new inbound SMS</b> (de-duplicated by id), so you can trigger flows on replies or keywords.</li>
+  </ul>
+  <p>Docs: <a href="https://docs.farazsms.com/node-red" target="_blank">docs.farazsms.com/node-red</a></p>
+</script>

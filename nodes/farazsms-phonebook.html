@@ -1,0 +1,54 @@
+<script type="text/javascript">
+  RED.nodes.registerType("farazsms-phonebook", {
+    category: "FarazSMS",
+    color: "#7CC242",
+    defaults: {
+      name: { value: "" },
+      account: { value: "", type: "farazsms-config", required: true },
+      op: { value: "books" },
+      limit: { value: 50, validate: RED.validators.number() }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "farazsms.svg",
+    paletteLabel: "phonebook",
+    label: function () {
+      return this.name || "FarazSMS phonebook";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="farazsms-phonebook">
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-op"><i class="fa fa-list"></i> Operation</label>
+    <select id="node-input-op">
+      <option value="books">List phonebooks</option>
+      <option value="contacts">List contacts</option>
+      <option value="addContact">Add contact</option>
+      <option value="bulkUpsert">Bulk upsert contacts</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-limit"><i class="fa fa-sort-numeric-asc"></i> Limit</label>
+    <input type="number" id="node-input-limit" placeholder="50" style="width:120px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="farazsms-phonebook">
+  <p>Manage your phonebooks and contacts.</p>
+  <ul>
+    <li><b>List phonebooks</b> — all phonebooks.</li>
+    <li><b>List contacts</b> — contacts (optionally for <code>msg.phoneBookId</code>).</li>
+    <li><b>Add contact</b> — send the contact object in <code>msg.payload</code>.</li>
+    <li><b>Bulk upsert</b> — send an array/object of contacts in <code>msg.payload</code>.</li>
+  </ul>
+  <p>Docs: <a href="https://docs.farazsms.com/node-red" target="_blank">docs.farazsms.com/node-red</a></p>
+</script>

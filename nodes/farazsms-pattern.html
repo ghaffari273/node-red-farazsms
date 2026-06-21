@@ -1,0 +1,72 @@
+<script type="text/javascript">
+  RED.nodes.registerType("farazsms-pattern", {
+    category: "FarazSMS",
+    color: "#7CC242",
+    defaults: {
+      name: { value: "" },
+      account: { value: "", type: "farazsms-config", required: true },
+      mode: { value: "pattern" },
+      code: { value: "" },
+      recipient: { value: "" },
+      varName: { value: "code" },
+      digits: { value: 5, validate: RED.validators.number() },
+      line: { value: "" }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: "farazsms.svg",
+    paletteLabel: "pattern / OTP",
+    label: function () {
+      return this.name || (this.mode === "otp" ? "FarazSMS OTP" : "FarazSMS pattern");
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="farazsms-pattern">
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-mode"><i class="fa fa-list"></i> Mode</label>
+    <select id="node-input-mode">
+      <option value="pattern">Pattern (custom variables)</option>
+      <option value="otp">OTP (auto code)</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-code"><i class="fa fa-barcode"></i> Pattern code</label>
+    <input type="text" id="node-input-code" placeholder="e.g. abcd1234 (or msg.code)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-recipient"><i class="fa fa-user"></i> Recipient</label>
+    <input type="text" id="node-input-recipient" placeholder="0912... (or msg.recipient / msg.payload)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-varName"><i class="fa fa-code"></i> OTP variable</label>
+    <input type="text" id="node-input-varName" placeholder="code" style="width:160px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-digits"><i class="fa fa-hashtag"></i> OTP digits</label>
+    <input type="number" id="node-input-digits" placeholder="5" style="width:120px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-line"><i class="fa fa-phone"></i> Line</label>
+    <input type="text" id="node-input-line" placeholder="defaults to the account line">
+  </div>
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="farazsms-pattern">
+  <p>Send a pattern (template) SMS. Pattern sends are <b>instant</b> and never queued — the right way to send OTP.</p>
+  <h3>Pattern mode</h3>
+  <p>Provide a <b>pattern code</b> and the variables for it via <code>msg.attributes</code> (an object) or <code>msg.payload</code>.</p>
+  <h3>OTP mode</h3>
+  <p>Just provide the pattern code and a <code>recipient</code>. The node generates a code (digits configurable), sends it as the chosen variable, and returns it in <code>msg.otp</code> so you can store/verify it. Pass <code>msg.otp</code> to send your own code.</p>
+  <h3>Output</h3>
+  <p><code>msg.payload</code> = API response, <code>msg.otp</code> = the code (OTP mode). Errors raise on a <b>Catch</b> node with details in <code>msg.error</code>.</p>
+  <p>Docs: <a href="https://docs.farazsms.com/node-red" target="_blank">docs.farazsms.com/node-red</a></p>
+</script>

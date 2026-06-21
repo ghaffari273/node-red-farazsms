@@ -1,0 +1,12 @@
+[
+  {"id":"faraz_cfg","type":"farazsms-config","name":"FarazSMS account","line":"90008361","rateLimit":0,"retries":2},
+  {"id":"otp_inject","type":"inject","z":"faraz_demo","name":"send OTP","props":[{"p":"recipient","v":"09120000000","vt":"str"}],"once":false,"x":130,"y":100,"wires":[["otp_node"]]},
+  {"id":"otp_node","type":"farazsms-pattern","z":"faraz_demo","name":"OTP","account":"faraz_cfg","mode":"otp","code":"YOUR_PATTERN_CODE","recipient":"","varName":"code","digits":5,"line":"","x":330,"y":100,"wires":[["otp_debug"]]},
+  {"id":"otp_debug","type":"debug","z":"faraz_demo","name":"otp + response","active":true,"complete":"true","x":540,"y":100,"wires":[]},
+  {"id":"send_inject","type":"inject","z":"faraz_demo","name":"bulk send","props":[{"p":"text","v":"Hello from Node-RED","vt":"str"},{"p":"recipients","v":"09120000000,09130000000","vt":"str"}],"x":130,"y":180,"wires":[["send_node"]]},
+  {"id":"send_node","type":"farazsms-send","z":"faraz_demo","name":"send","account":"faraz_cfg","mode":"simple","text":"","recipients":"","line":"","schedule":"","x":330,"y":180,"wires":[["send_debug"]]},
+  {"id":"send_debug","type":"debug","z":"faraz_demo","name":"response","active":true,"complete":"payload","x":520,"y":180,"wires":[]},
+  {"id":"faraz_catch","type":"catch","z":"faraz_demo","name":"errors","scope":null,"x":330,"y":260,"wires":[["err_debug"]]},
+  {"id":"err_debug","type":"debug","z":"faraz_demo","name":"msg.error","active":true,"complete":"error","x":520,"y":260,"wires":[]},
+  {"id":"faraz_demo","type":"tab","label":"FarazSMS — send & OTP"}
+]
