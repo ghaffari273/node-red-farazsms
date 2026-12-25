@@ -1,5 +1,5 @@
 /*
- * FarazSMS · IranPayamak — configuration node.
+ * Faraz SMS — configuration node.
  * Holds the Api-Key (stored encrypted by Node-RED) plus shared defaults:
  * sender line, rate-limit and auto-retry. Every action node calls cfg.call().
  */

@@ -1,5 +1,5 @@
 /*
- * FarazSMS · IranPayamak — Delivery status node.
+ * Faraz SMS — Delivery status node.
  *   list   -> GET /ws/v1/send_request                 (recent send requests)
  *   status -> GET /ws/v1/send_request/{id}            (one request)
  *   items  -> GET /ws/v1/send_request/{id}/items      (per-recipient delivery)

@@ -1,5 +1,5 @@
 /*
- * FarazSMS · IranPayamak — Send node.
+ * Faraz SMS — Send node.
  * Bulk / simple text SMS and variable (keyword) SMS, with optional scheduling.
  *   simple  -> POST /ws/v1/sms/simple
  *   variable-> POST /ws/v1/sms/keywords
