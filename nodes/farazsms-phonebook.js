@@ -1,5 +1,5 @@
 /*
- * FarazSMS · IranPayamak — Phonebook node.
+ * Faraz SMS — Phonebook node.
  *   books       -> GET  /ws/v1/phone_book
  *   contacts    -> GET  /ws/v1/phone_book_data
  *   addContact  -> POST /ws/v1/phone_book_data        (body from msg.payload)

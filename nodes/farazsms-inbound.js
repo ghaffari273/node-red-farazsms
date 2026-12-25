@@ -1,5 +1,5 @@
 /*
- * FarazSMS · IranPayamak — Inbound node.
+ * Faraz SMS — Inbound node.
  * GET /ws/v1/inbox — fetch received messages.
  *   - On input: emits one message with the inbox page in msg.payload.
  *   - Optional polling: every N seconds, emits each NEW inbound message

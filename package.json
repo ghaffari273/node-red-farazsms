@@ -1,11 +1,10 @@
 {
   "name": "node-red-contrib-farazsms",
   "version": "1.0.0",
-  "description": "FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک) — https://farazsms.com . Node-RED nodes to send SMS, OTP & pattern, check delivery, receive inbound, and manage the phonebook. Built-in rate-limit, auto-retry and error reporting.",
+  "description": "Faraz SMS (فراز اس ام اس) — https://farazsms.com . Node-RED nodes to send SMS, OTP & pattern, check delivery, receive inbound, and manage the phonebook. Built-in rate-limit, auto-retry and error reporting.",
   "keywords": [
     "node-red",
     "farazsms",
-    "iranpayamak",
     "sms",
     "otp",
     "pattern",

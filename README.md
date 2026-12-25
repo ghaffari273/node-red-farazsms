@@ -1,7 +1,7 @@
 # node-red-contrib-farazsms
 
-**FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک)** — official [Node-RED](https://nodered.org) nodes for sending and receiving SMS through the FarazSMS REST API.
-🌐 [farazsms.com](https://farazsms.com) · [iranpayamak.com](https://iranpayamak.com) · 📚 [docs.farazsms.com/node-red](https://docs.farazsms.com/node-red)
+**Faraz SMS (فراز اس ام اس)** — official [Node-RED](https://nodered.org) nodes for sending and receiving SMS through the Faraz SMS REST API.
+🌐 [farazsms.com](https://farazsms.com) · 📚 [docs.farazsms.com](https://docs.farazsms.com)
 
 Drag-and-drop SMS into your automations: OTP, pattern, bulk send, scheduling, delivery status, inbound messages and the phonebook — with **built-in rate-limiting, automatic retry and error reporting**.
 
@@ -43,4 +43,4 @@ Every node raises failures through `node.error(err, msg)` so you can wire a **Ca
 
 ## License
 
-MIT © FarazSMS · IranPayamak
+MIT © Faraz SMS

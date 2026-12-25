@@ -1,5 +1,5 @@
 /*
- * FarazSMS · IranPayamak — Pattern / OTP node.
+ * Faraz SMS — Pattern / OTP node.
  *   pattern -> POST /ws/v1/sms/pattern with attributes (variables)
  *   otp     -> generates a code if none given, sends it via the pattern, returns it in msg.otp
  * Pattern sends are instant (never queued) — ideal for OTP.
